@@ -75,7 +75,12 @@ public class MainActivity extends AppCompatActivity {
         return super.onOptionsItemSelected(item);
     }
 
-
+    /**
+     * Initializes the activity, sets the layout, and links UI components.
+     *
+     * @param savedInstanceState If the activity is being re-initialized after
+     *                           previously being shut down, this Bundle contains the data.
+     */
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -108,13 +113,13 @@ public class MainActivity extends AppCompatActivity {
                 tv2.setText("Selected: " + optionsPlaces[which]);
 
                 if (which == 0) { // Show
-                    mainLayout.setBackgroundColor(Color.parseColor("Red"));
+                    mainLayout.setBackgroundColor(Color.parseColor("RED"));
                 } else if (which == 1) { // Restaurant
-                    mainLayout.setBackgroundColor(Color.parseColor("Yellow"));
+                    mainLayout.setBackgroundColor(Color.parseColor("YELLOW"));
                 } else if (which == 2) { // Movie
-                    mainLayout.setBackgroundColor(Color.parseColor("Green"));
+                    mainLayout.setBackgroundColor(Color.parseColor("GREEN"));
                 } else if (which == 3) { // Late night walk
-                    mainLayout.setBackgroundColor(Color.parseColor("Blue"));
+                    mainLayout.setBackgroundColor(Color.parseColor("BLUE"));
                 }
             }
         });
@@ -245,11 +250,10 @@ public class MainActivity extends AppCompatActivity {
         AlertDialog ad = adb.create();
         ad.show();
     }
+    /**
+     * Updates the summary TextView (tv2) with the currently selected activity and snacks.
+     */
     private void updateSummary() {
         tv2.setText("Activity: " + selectedActivity + "\nSnacks: " + selectedSnacks);
     }
-
-
-
-
 }
